@@ -1,0 +1,9 @@
+/* Фото заменены серыми блоками (переключатель WIRE.photos в wire-config.js).
+   Родитель каждого <img> получает класс .wph (assets/site.js); сама картинка скрыта, но остаётся в разметке —
+   выключить флаг: фото возвращаются без правок страниц.
+   Исключение — фото каталога и товаров (страницы каталога/товара, анонсы направлений, меню, поиск): они всегда настоящие, см. keep() в site.js. */
+.wph{background-color:var(--wph,#6f6f6f)!important;background-image:none!important}
+.wph>img{visibility:hidden}
+
+/* настоящие фото (каталог, товары, их анонсы, меню, поиск) — серые, прозрачность 60% */
+img{filter:grayscale(1)!important;opacity:.6!important}

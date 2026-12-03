@@ -1,0 +1,121 @@
+/* Whisen — «прототип интерфейса».
+   Слой поверх site.css и встроенных стилей страниц: подача как у вайрфрейма: белый, серые плашки, чёрные кнопки, без фирменного цвета и декора.
+   Фото сайта (объекты, проекты, академия) — серые блоки (прозрачность 75%); фото каталога, товаров, их анонсов и меню — настоящие.
+   Подключается последним в <head> каждой страницы. */
+
+:root{
+  --ink:#111; --ink-2:#333; --mute:#666; --mute-2:#7a7a7a;   /* не светлее: контраст ≥3:1 на серых плашках */
+  --line:rgba(0,0,0,.12); --line-2:rgba(0,0,0,.24);
+  --bg:#fff; --paper:#fff; --bg-2:#efefef; --bg-3:#e3e3e3; --card:#efefef;
+  --dark:#4f4f4f; --dark-2:#454545; --on-dark:#fff; --on-dark-mute:rgba(255,255,255,.74);
+  --accent:#111; --accent-hi:#333; --accent-ink:#111; --accent-lt:#fff; --accent-deep:#222; --accent-soft:rgba(0,0,0,.07);
+  --ok:#111; --err:#111;
+  --wph:rgba(111,111,111,.75); /* серый блок вместо фото, прозрачность 75% */
+  --r:6px; --r-2:8px; --r-3:8px;
+  --f-display:'Inter',system-ui,sans-serif; --f-text:'Inter',system-ui,sans-serif; --f-mono:'Inter',system-ui,sans-serif;
+  --strip-h:30px;
+  --header-h:118px;
+}
+@media (max-width:768px){:root{--header-h:106px}}
+html{scrollbar-color:#9a9a9a transparent}
+body{background:#fff;color:var(--ink);padding-top:var(--header-h)}
+body[data-page="home"]{padding-top:var(--strip-h)}
+::selection{background:#111;color:#fff}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+
+/* строка-пояснение: это макет, а не итоговый дизайн */
+.wstrip{position:fixed;top:0;left:0;right:0;height:var(--strip-h);z-index:95;background:#111;color:#fff;font:500 12px/1 var(--f-text);display:block;line-height:var(--strip-h);padding:0 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wstrip b{font-weight:600}
+.hdr{top:calc(var(--strip-h) + 8px)}
+.mega{top:calc(var(--strip-h) + 8px + var(--bar-h) + 8px)}
+
+/* типографика: спокойнее, без «чернильного» веса */
+.h-xxl,.h-xl,.h-l,.h-m,.num{font-weight:600}
+.h-xxl,.hv-inline h1{letter-spacing:-.04em!important}
+.h-xl,.h-l{letter-spacing:-.03em}
+.ftr .wordmark{letter-spacing:-.05em}
+
+/* шапка — белая панель с тонкой линией */
+.hdr .wrap{background:#fff;color:var(--ink);border:1px solid var(--line-2);border-radius:8px}
+.hdr .prog{background:var(--ink);opacity:1;height:2px}
+.logo small{color:var(--mute)}
+.nav a,.nav button{color:var(--ink-2)}
+.nav a:hover,.nav button:hover,.nav .on{color:var(--ink)}
+.nav a::after{background:var(--ink)}
+.icon-btn:hover{background:var(--bg-2)}
+.hdr .search-trigger{background:var(--bg-2);color:var(--mute)}
+.hdr .search-trigger:hover{background:var(--bg-3);color:var(--ink)}
+.hdr .search-trigger kbd{border-color:var(--line-2)}
+.hdr .btn,.hdr .btn.accent{background:var(--ink)!important;color:#fff!important}
+.hdr .btn:hover{background:#333!important}
+
+/* кнопки: чёрные, ghost — серые */
+.btn,.btn.accent{background:var(--ink)!important;color:#fff!important}
+.btn:hover,.btn.accent:hover{background:#333!important}
+.btn.arrow::after,.btn.accent.arrow::after{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
+.btn.ghost{background:var(--bg-2)!important;color:var(--ink)!important}
+.btn.ghost:hover{background:var(--bg-3)!important}
+.btn.ghost.arrow::after{background-color:var(--ink)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
+.dark .btn,.sec.accent-bg .btn,.hv-brand .btn.accent{background:#fff!important;color:var(--ink)!important}
+.dark .btn:hover,.sec.accent-bg .btn:hover{background:var(--bg-2)!important}
+.dark .btn.arrow::after,.sec.accent-bg .btn.arrow::after,.hv-brand .btn.accent.arrow::after{background-color:var(--ink)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
+.dark .btn.ghost,.sec.accent-bg .btn.ghost,.hv-brand .btn.ghost{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.dark .btn.ghost:hover,.sec.accent-bg .btn.ghost:hover{background:rgba(255,255,255,.26)!important}
+.dark .btn.ghost.arrow::after,.sec.accent-bg .btn.ghost.arrow::after,.hv-brand .btn.ghost.arrow::after{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
+.hero:not(.hv-brand) .btn.ghost{background:#fff!important} .hero:not(.hv-brand) .btn.ghost:hover{background:var(--bg-3)!important}
+.hero:not(.hv-brand) .btn.ghost.arrow::after{background-color:var(--ink)!important}
+
+/* фирменные плоскости и свечения → тёмно-серый блок, без градиентов */
+.sec.accent-bg,.hv-brand .pane-a{background:var(--dark)!important;color:#fff}
+.sec.accent-bg::before,.hv-brand .pane-a::before,.sec.dark#zayavka::before,.ftr::before{display:none!important}
+.sec.accent-bg .draft-tag,.hv-brand .draft-tag{background:#e3e3e3;color:#333}
+.hv-brand .rot span::after{background:#fff}
+.proj .ph::after{background:#000;mix-blend-mode:normal}
+.proj:hover .ph::after{opacity:.16}
+.cur{background:var(--ink);color:#fff}
+.curtain.c2{background:#8a8a8a}
+
+/* вкладки отраслей: активная — светлая плашка */
+.ind-tabs button.on{background:#fff;color:var(--ink)}
+.draft-tag{background:#e3e3e3;color:#444}
+.search-res mark{background:rgba(0,0,0,.12);color:var(--ink)}
+.field.err input{border-bottom-width:2px}
+
+/* подвал — светло-серый, как в референсе */
+.ftr{background:var(--bg-2);color:var(--ink);--line:rgba(0,0,0,.14)}
+.ftr h6{color:var(--mute)}
+.ftr a{color:var(--ink)}
+.ftr .bottom{color:var(--mute);border-top:1px solid var(--line-2)}
+.ftr .bottom a{color:var(--mute)} .ftr .bottom a:hover{color:var(--ink)}
+.ftr .wordmark{color:#d3d3d3}
+.ftr .btn,.ftr .btn.accent{background:var(--ink)!important;color:#fff!important}
+.ftr .btn.arrow::after{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
+
+/* мобильное меню — белое */
+.mnav{background:#fff;color:var(--ink)}
+.mnav a,.mnav summary{border-bottom-color:var(--line-2)}
+.mnav details a{color:var(--mute)}
+.mnav .btn{background:var(--ink)!important;color:#fff!important}
+
+/* меню каталога, поиск, панели: плоско, с линией */
+.mega{border:1px solid var(--line-2)}
+.search-pop{background:rgba(0,0,0,.35)}
+.search-box{border:1px solid var(--line-2)}
+.tweaks{background:#1c1c1c}
+
+/* свечения и тёмные градиенты поверх фото страниц → плоские затемнения (текст остаётся читаемым) */
+.kpis::before,.ahero .media::before{display:none!important}
+.phero .media::after{background:rgba(0,0,0,.28)!important}
+.ahero .media::after{background:rgba(0,0,0,.3)!important}
+.slide .ov,.card .eq{background:rgba(0,0,0,.55)!important}
+.contacts .pin .dot,.pin .dot{background:var(--ink)}
+
+/* контраст текста (запись 43): всё читаемое ≥ 3:1, обычный текст ≥ 4.5:1 */
+.ftr{--on-dark:var(--ink);--on-dark-mute:var(--mute)}            /* контакты в подвале: подвал светлый, «белый на светлом» недопустим */
+.ftr .wordmark{color:#c4c4c4}                                       /* декоративная надпись, не текст */
+.dark label,.dark .field label,.sec.dark label,.sec.accent-bg label,.hv-brand label{color:rgba(255,255,255,.78)}
+.dark .crumbs,.dark .crumbs a,.phero .crumbs,.phero .crumbs a,.ahero .crumbs,.ahero .crumbs a,.hero .crumbs,.hero .crumbs a{color:rgba(255,255,255,.82)}
+.pr .k{color:#b8b8b8}                                               /* номера шагов на тёмно-серой плашке */
+.pr:hover .k{color:#fff}
+.cert .seal{color:var(--mute)}
+.noimg,.card .noimg{color:var(--mute)}
